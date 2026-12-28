@@ -609,7 +609,7 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
     try {
         const resultado = await Promise.any(promesas);
         actualizarProveedor(resultado.proveedor, '#c9a53b');
-        Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok');
+        Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok'); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('IA', `${resultado.proveedor} (${resultado.modelo})`, 0);
         return resultado;
     } catch (e) {
         Diagnostico.log(`❌ Todos los ${promesas.length} intentos IA fallaron`, 'error');
