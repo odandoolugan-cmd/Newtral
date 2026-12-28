@@ -514,7 +514,7 @@ class AgentReach {
         const r = { github: gh.status === 'fulfilled' ? gh.value : [], reddit: rd.status === 'fulfilled' ? rd.value : [], wiki: wk.status === 'fulfilled' ? wk.value : [] };
         this.stats.github += r.github.length; this.stats.reddit += r.reddit.length; this.stats.wiki += r.wiki.length;
         this.actualizarUI();
-        Diagnostico.log(`Agent-Reach: G${r.github.length} R${r.reddit.length} W${r.wiki.length}`, 'ok');
+        Diagnostico.log(`Agent-Reach: G${r.github.length} R${r.reddit.length} W${r.wiki.length}`, 'ok'); if (window.EvoGlobal && EvoGlobal.registrarPaso) EvoGlobal.registrarPaso('Agent-Reach', `G${r.github.length} R${r.reddit.length} W${r.wiki.length}`, 0);
         return r;
     }
     async buscarGitHub(tema) { try { const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(tema)}&per_page=5&sort=stars`); const d = await r.json(); return (d.items || []).map(i => ({ titulo: i.full_name, resumen: i.description, estrellas: i.stargazers_count, url: i.html_url, fuente: 'GitHub' })); } catch(e) { return []; } }
